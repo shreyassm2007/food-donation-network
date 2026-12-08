@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+foodbridge.sqlite3
+instance/
+static/uploads/*
+.env
+.pytest_cache/

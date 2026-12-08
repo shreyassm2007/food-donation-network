@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}About FoodBridge{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">About FoodBridge</span><h1>A better journey<br>for good food.</h1><p>FoodBridge is a community platform built to make surplus food redistribution more organised, visible and dependable.</p></div></section>
+<section class="section container about-grid"><div><span class="eyebrow">Our purpose</span><h2>Connect the people who have food with the people who can share it.</h2></div><div><p>Restaurants, grocers, event organisers and households can post safe-to-share surplus food. NGOs can coordinate collections, volunteers can help move donations, and delivery is confirmed before donor appreciation points are awarded.</p><p>FoodBridge supports coordination; it does not inspect or certify food. Donors remain responsible for accurate food details, safe storage and suitable collection deadlines. Every organisation should follow local food-safety requirements.</p><a class="button button-primary" href="{{ url_for('register') }}">Get involved <span>↗</span></a></div></section>
+<section class="safety-strip"><div class="container safety-inner"><span class="safety-mark">!</span><div><strong>Safety is a shared responsibility.</strong><p>Clear preparation, storage and deadline details help partners make informed decisions. The platform does not automatically certify food safety.</p></div></div></section>
+{% endblock %}

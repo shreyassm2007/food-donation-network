@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Share Food. Build Hope.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> A better way to share surplus</span>
+      <h1>Share food.<br>Reduce waste.<br><span>Build hope.</span></h1>
+      <p class="hero-lead">We bring local food donors, community organisations and volunteers together to make sure good food reaches the people who need it.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{{ url_for('register') }}?role=donor">Donate food <span>↗</span></a>
+        <a class="button button-white" href="{{ url_for('register') }}?role=ngo">Join as an NGO <span>→</span></a>
+      </div>
+      <div class="hero-trust"><div class="avatar-stack"><span>D</span><span>N</span><span>V</span></div><span>Local people. Real impact.<br><strong>One meal at a time.</strong></span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="food-card"><div class="food-art" aria-hidden="true"><span class="food-leaf">✦</span><span class="food-bowl">🥗</span><span class="food-spark spark-one">✳</span><span class="food-spark spark-two">✦</span></div><div class="food-card-caption"><span class="live-dot"></span><span>Freshly shared</span><strong>Made for more</strong></div></div>
+      <div class="float-card float-top"><span class="float-icon">↗</span><span><strong>Good food,</strong><br>going further</span></div>
+      <div class="float-card float-bottom"><span class="heart-icon">♡</span><span><strong>Community first</strong><br>Powered by people</span></div>
+      <div class="hero-note">A little less waste.<br>A lot more good.</div>
+    </div>
+  </div>
+</section>
+<section class="proof-strip">
+  <div class="container proof-grid"><div><strong>{{ stats['completed'] }}</strong><span>donations completed</span></div><div><strong>{{ "%.0f"|format(stats['quantity']) }}</strong><span>food units shared</span></div><div><strong>{{ stats['donors'] }}</strong><span>active food donors</span></div><div><strong>{{ stats['ngos'] }}</strong><span>community partners</span></div></div>
+</section>
+<section class="section container" id="how-it-works">
+  <div class="section-heading"><span class="eyebrow">Good food, thoughtfully moved</span><h2>A simple journey.<br><span>A meaningful difference.</span></h2><p>From a surplus meal to a community table, we help every handoff happen with care.</p></div>
+  <div class="steps-grid">
+    <article class="step-card"><span class="step-number">01</span><span class="step-icon">＋</span><h3>Share your surplus</h3><p>Donors post what's available, when it was prepared, and when it needs collecting.</p></article>
+    <article class="step-card"><span class="step-number">02</span><span class="step-icon">⌕</span><h3>Connect with an NGO</h3><p>Community organisations review suitable donations and arrange a collection.</p></article>
+    <article class="step-card"><span class="step-number">03</span><span class="step-icon">↗</span><h3>Deliver with care</h3><p>A volunteer collects the food, delivers it to the NGO, and the NGO confirms receipt.</p></article>
+  </div>
+</section>
+<section class="feature-band">
+  <div class="container feature-grid"><div class="feature-art"><div class="feature-circle">♡</div><div class="feature-sticker">A small<br>thank you<br><b>goes a long way</b></div></div><div class="feature-copy"><span class="eyebrow">Recognition, not reward for its own sake</span><h2>Every good deed<br>deserves to be seen.</h2><p>Donors earn appreciation points only after an NGO verifies a completed delivery. Follow your contribution history, celebrate milestones, and redeem demo rewards.</p><a class="text-link" href="{{ url_for('register') }}">Be part of the change <span>→</span></a><p class="fine-print">Reward coupons and discounts are demonstrations; real partner offers are not yet available.</p></div></div>
+</section>
+<section class="section container why-section">
+  <div class="section-heading"><span class="eyebrow">Why FoodBridge</span><h2>Less uncertainty.<br><span>More food where it matters.</span></h2></div>
+  <div class="benefit-grid"><article><span>◷</span><h3>Time-aware sharing</h3><p>Preparation times and collection deadlines help everyone coordinate before food spoils.</p></article><article><span>◎</span><h3>Clear handoffs</h3><p>Follow each donation from acceptance through pickup to NGO delivery verification.</p></article><article><span>♡</span><h3>People-powered</h3><p>Donors, NGOs and volunteers each have a clear role in a connected community workflow.</p></article></div>
+</section>
+<section class="testimonial-section"><div class="container testimonial-inner"><span class="eyebrow">A vision for our neighbourhoods</span><blockquote>“When good food and good people find each other, a whole community benefits.”</blockquote><p>Sample project testimonial · illustrative content, not a verified partner endorsement</p></div></section>
+<section class="cta-section container"><div><span class="eyebrow">The next good thing starts here</span><h2>There’s room at the table<br>for everyone.</h2></div><a class="button button-white" href="{{ url_for('register') }}">Join the community <span>↗</span></a></section>
+{% endblock %}

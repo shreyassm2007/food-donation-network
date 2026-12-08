@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d38">
+  <title>{% block title %}FoodBridge{% endblock %} · FoodBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">f</span><span>food<span class="brand-light">bridge</span></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}#how-it-works">How it works</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('impact') }}">Our impact</a>
+        {% if current_user %}
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          {% if current_user['role'] == 'donor' %}<a href="{{ url_for('rewards') }}">Rewards</a>{% endif %}
+          <form method="post" action="{{ url_for('logout') }}" class="nav-logout">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+            <button class="button button-outline button-small" type="submit">Sign out</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Log in</a>
+          <a class="button button-primary button-small" href="{{ url_for('register') }}">Join FoodBridge <span>↗</span></a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="flash-wrap container" aria-live="polite">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash flash-{{ category }}">{{ message }}<button type="button" class="flash-close" aria-label="Dismiss">×</button></div>
+      {% endfor %}
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark">f</span><span>food<span class="brand-light">bridge</span></span></a><p>Good food deserves a good journey.</p></div>
+      <div><strong>Explore</strong><a href="{{ url_for('about') }}">About us</a><a href="{{ url_for('impact') }}">Community impact</a></div>
+      <div><strong>Get in touch</strong><a href="mailto:hello@foodbridge.org">hello@foodbridge.org</a><span>Building better food systems, together.</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© {{ now().year }} FoodBridge</span><span>Food safety and care, at every step.</span></div>
+  </footer>
+</body>
+</html>
